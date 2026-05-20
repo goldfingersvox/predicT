@@ -1,0 +1,80 @@
+.dashboard {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  overflow: hidden;
+}
+
+.map {
+  flex: 1;
+  min-width: 0;
+}
+
+.leftPanel,
+.rightPanel {
+  width: 380px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: #141414;
+  overflow: hidden;
+}
+
+.toolbar {
+  display: none;
+}
+
+.scrim {
+  display: none;
+}
+
+@media (max-width: 1190px) {
+  .leftPanel,
+  .rightPanel {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 20;
+    width: min(380px, 85vw);
+    transition: transform 0.25s ease;
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.6);
+  }
+
+  .leftPanel {
+    left: 0;
+    transform: translateX(-100%);
+  }
+
+  .rightPanel {
+    right: 0;
+    transform: translateX(100%);
+  }
+
+  .panelOpen {
+    transform: translateX(0);
+  }
+
+  .toolbar {
+    display: flex;
+    gap: 8px;
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 30;
+    padding: 8px;
+    background: #141414;
+    border: 1px solid #2a2a2a;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  }
+
+  .scrim {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.4);
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "tashboard-client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@mantine/core": "^9.2.1",
+    "@mantine/hooks": "^9.2.1",
+    "@tashboard/shared": "*",
+    "@tanstack/react-query": "^5.51.1",
+    "@tanstack/react-router": "^1.170.6",
+    "mapbox-gl": "^3.24.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tanstack/react-router-devtools": "^1.167.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "typescript": "^5.5.3",
+    "vite": "^8.0.0"
+  }
+}

@@ -1,0 +1,24 @@
+.root {
+  position: relative;
+}
+
+.marker {
+  display: block;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  transform: rotate(var(--marker-bearing));
+  transition: transform 0.5s ease;
+}
+
+.body {
+  fill: var(--marker-color);
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+
+.tooltipHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

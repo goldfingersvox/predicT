@@ -1,0 +1,54 @@
+.root {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.list {
+  flex: 1;
+  min-height: 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #222;
+  cursor: pointer;
+}
+
+.row:hover {
+  background: #1d1d1d;
+}
+
+.rowSelected,
+.rowSelected:hover {
+  background: #1c2733;
+  box-shadow: inset 3px 0 0 var(--mantine-primary-color-filled);
+}
+
+.rowMain {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.rowText {
+  min-width: 0;
+}
+
+.eta {
+  white-space: nowrap;
+}

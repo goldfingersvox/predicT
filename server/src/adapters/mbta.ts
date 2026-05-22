@@ -118,18 +118,18 @@ export class MbtaClient {
   }
 
   async getPlatformStationMap(routeIds: string[]): Promise<Map<string, string>> {
-    const raw = await this.get<{ data: RawStationWithChildren[] }>(
+    const rawStations = await this.get<{ data: RawStationWithChildren[] }>(
       `/stops?filter[route]=${encodeURIComponent(routeIds.join(','))}&include=child_stops`
     );
-    const map = new Map<string, string>();
-    for (const station of raw.data) {
-      map.set(station.id, station.id);
-      const children = station.relationships?.child_stops?.data ?? [];
-      for (const child of children) {
-        map.set(child.id, station.id);
+    const stationMap = new Map<string, string>();
+    for (const station of rawStations.data) {
+      stationMap.set(station.id, station.id);
+      const childStops = station.relationships?.child_stops?.data ?? [];
+      for (const childStop of childStops) {
+        stationMap.set(childStop.id, station.id);
       }
     }
-    return map;
+    return stationMap;
   }
 
   async getRoutes(routeIds: string[]): Promise<Route[]> {

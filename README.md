@@ -7,12 +7,12 @@ Monorepo with a React client and a Fastify server.
 ```
 Tashboard/
   client/   # React + Vite + TanStack Router/Query
-  server/   # Fastify + Postgres + Redis
+  server/   # Fastify + Postgres
 ```
 
 ## Getting started
 
-Start Postgres and Redis:
+Start Postgres:
 
 ```bash
 docker compose up -d

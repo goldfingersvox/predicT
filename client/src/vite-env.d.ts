@@ -8,6 +8,7 @@ interface ImportMeta {
 }
 
 declare module 'mapbox-gl/dist/mapbox-gl.css'
+declare module '@mantine/core/styles.css'
 
 declare module '*.module.css' {
   const classes: Record<string, string>

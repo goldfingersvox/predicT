@@ -23,7 +23,7 @@ export async function getArrivals(filter: ArrivalFilter) {
     conditions.push(eq(predictions.tripId, filter.trip));
   }
 
-  const rows = await db
+  const arrivalRows = await db
     .select({
       tripId: predictions.tripId,
       stopId: predictions.stopId,
@@ -42,15 +42,15 @@ export async function getArrivals(filter: ArrivalFilter) {
     .orderBy(predictions.predictedArrival)
     .limit(200);
 
-  return rows.map((row) => ({
-    tripId: row.tripId,
-    stopId: row.stopId,
-    stopName: row.stopName,
-    routeId: row.routeId,
-    lineName: row.lineName,
-    color: row.color,
-    directionId: row.directionId,
-    headsign: row.directionDestinations[row.directionId] ?? null,
-    predictedArrival: row.predictedArrival,
+  return arrivalRows.map((arrivalRow) => ({
+    tripId: arrivalRow.tripId,
+    stopId: arrivalRow.stopId,
+    stopName: arrivalRow.stopName,
+    routeId: arrivalRow.routeId,
+    lineName: arrivalRow.lineName,
+    color: arrivalRow.color,
+    directionId: arrivalRow.directionId,
+    headsign: arrivalRow.directionDestinations[arrivalRow.directionId] ?? null,
+    predictedArrival: arrivalRow.predictedArrival,
   }));
 }

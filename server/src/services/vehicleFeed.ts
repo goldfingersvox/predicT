@@ -9,7 +9,7 @@ function vehicleReducer(event: VehicleEvent) {
   switch (event.event) {
     case 'reset':
       vehicles.clear();
-      for (const v of event.data) vehicles.set(v.id, v);
+      for (const vehicle of event.data) vehicles.set(vehicle.id, vehicle);
       break;
     case 'add':
     case 'update':
